@@ -1,0 +1,41 @@
+/* ===============================
+   Light Mode Styles
+   =============================== */
+body.light-mode {
+    background-color: #ffffff;
+    color: #000000;
+    font-family: Arial, sans-serif;
+}
+
+body.light-mode h1 {
+    color: #333333;
+}
+
+body.light-mode button {
+    background-color: #f0f0f0;
+    color: #000000;
+    border: 1px solid #ccc;
+    padding: 10px;
+    cursor: pointer;
+}
+
+/* ===============================
+   Dark Mode Styles
+   =============================== */
+body.dark-mode {
+    background-color: #121212;
+    color: #ffffff;
+    font-family: "Courier New", monospace;
+}
+
+body.dark-mode h1 {
+    color: #ffcc00;
+}
+
+body.dark-mode button {
+    background-color: #333333;
+    color: #ffffff;
+    border: 1px solid #666;
+    padding: 10px;
+    cursor: pointer;
+}

@@ -1,0 +1,41 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #f9f9f9;
+}
+
+h1 {
+    color: #333;
+}
+
+#taskInput {
+    padding: 8px;
+    width: 250px;
+    margin-right: 10px;
+}
+
+#addTaskBtn {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+#taskList {
+    margin-top: 20px;
+    list-style-type: none;
+    padding: 0;
+}
+
+#taskList li {
+    background-color: #fff;
+    border: 1px solid #ccc;
+    margin-bottom: 8px;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#taskList li.completed {
+    text-decoration: line-through;
+    color: gray;
+}

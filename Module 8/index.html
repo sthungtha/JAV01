@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Activity 8.1 - Interactive Image Gallery</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .input-area {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      flex: 1;
+      padding: 8px;
+    }
+
+    button {
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .gallery-item {
+      background: #f7f7f7;
+      padding: 10px;
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    .gallery-item img {
+      max-width: 200px;
+      border-radius: 4px;
+    }
+
+    .remove-btn {
+      margin-top: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      background: #d9534f;
+      color: white;
+      border: none;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Interactive Image Gallery</h1>
+
+  <div class="input-area">
+    <input id="imageUrl" type="text" placeholder="Enter image URL" value="https://picsum.photos/300?random=1">
+    <button id="addImageBtn">Add Image</button>
+  </div>
+
+  <div id="gallery" class="gallery"></div>
+
+  <script>
+    // Start counter at 1
+    let randomCounter = 1;
+
+    document.getElementById("addImageBtn").addEventListener("click", addImage);
+
+    function addImage() {
+      const url = document.getElementById("imageUrl").value;
+
+      if (url) {
+        const gallery = document.getElementById("gallery");
+
+        const item = document.createElement("div");
+        item.classList.add("gallery-item");
+
+        const img = document.createElement("img");
+        img.src = url;
+
+        const removeBtn = document.createElement("button");
+        removeBtn.textContent = "Remove";
+        removeBtn.classList.add("remove-btn");
+
+        removeBtn.onclick = () => {
+          gallery.removeChild(item);
+        };
+
+        item.appendChild(img);
+        item.appendChild(removeBtn);
+        gallery.appendChild(item);
+
+        // Increment counter and refill input
+        randomCounter++;
+        document.getElementById("imageUrl").value =
+          "https://picsum.photos/300?random=" + randomCounter;
+      }
+    }
+  </script>
+
+</body>
+</html>

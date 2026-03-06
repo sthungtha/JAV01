@@ -1,0 +1,29 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Activity 5.1 - Math Assignment</title>
+</head>
+<body>
+  <h1>Activity 5.1: Math Assignment</h1>
+  <p>Open your browser console to view the calculated mean.</p>
+
+  <script>
+    const toxinLevels = [3.7, 5.2, 4.9, 6.1, 5.8];
+
+    function calculateMean(values) {
+      let sum = 0;
+      for (let i = 0; i < values.length; i++) {
+        sum += values[i];
+      }
+      return sum / values.length;
+    }
+
+    const mean = calculateMean(toxinLevels);
+    const roundedMean = Math.round(mean * 100) / 100;
+    const message = "The rounded mean toxin level is: " + roundedMean;
+
+    console.log(message);
+  </script>
+</body>
+</html>

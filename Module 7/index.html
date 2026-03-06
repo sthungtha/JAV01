@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Activity 7.1 - Basic Calculator</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; max-width: 500px; margin: auto; }
+    h1 { text-align: center; }
+    .calculator { background: #f7f7f7; padding: 20px; border-radius: 6px; }
+    input { width: 100%; padding: 8px; margin: 6px 0; box-sizing: border-box; }
+    button { padding: 10px 14px; margin: 4px; cursor: pointer; }
+    #result { margin-top: 15px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <h1>Basic Calculator</h1>
+
+  <div class="calculator">
+    <input id="number1" type="number" placeholder="Enter first number">
+    <input id="number2" type="number" placeholder="Enter second number">
+
+    <button onclick="calculate(`add`)">Add</button>
+    <button onclick="calculate(`subtract`)">Subtract</button>
+    <button onclick="calculate(`multiply`)">Multiply</button>
+    <button onclick="calculate(`divide`)">Divide</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function calculate(operation) {
+      const num1 = parseFloat(document.getElementById("number1").value);
+      const num2 = parseFloat(document.getElementById("number2").value);
+      let result;
+
+      if (isNaN(num1) || isNaN(num2)) {
+        result = "Please enter valid numbers.";
+        document.getElementById("result").innerText = result;
+        return;
+      }
+
+      switch (operation) {
+        case "add":
+          result = `${num1} + ${num2} = ${num1 + num2}`;
+          break;
+
+        case "subtract":
+          result = `${num1} - ${num2} = ${num1 - num2}`;
+          break;
+
+        case "multiply":
+          result = `${num1} × ${num2} = ${num1 * num2}`;
+          break;
+
+        case "divide":
+          if (num2 === 0) {
+            result = "Division by zero is not allowed.";
+          } else {
+            result = `${num1} ÷ ${num2} = ${num1 / num2}`;
+          }
+          break;
+
+        default:
+          result = "Unknown operation.";
+      }
+
+      document.getElementById("result").innerText = result;
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Activity 6.1 - Manipulating Arrays</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; max-width: 600px; margin: auto; }
+    h1 { margin-bottom: 10px; }
+    .radio-group { margin: 10px 0; }
+    .radio-group label { margin-right: 10px; }
+    button { padding: 8px 12px; margin: 4px 2px; cursor: pointer; }
+    #arrayElements { margin-top: 15px; padding: 10px; background: #f7f7f7; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Activity 6.1: Manipulating Arrays</h1>
+
+  <div class="radio-group">
+    <strong>Select a value:</strong><br>
+    <label><input type="radio" name="value" value="0" checked> 0</label>
+    <label><input type="radio" name="value" value="1"> 1</label>
+    <label><input type="radio" name="value" value="2"> 2</label>
+    <label><input type="radio" name="value" value="3"> 3</label>
+    <label><input type="radio" name="value" value="4"> 4</label>
+    <label><input type="radio" name="value" value="5"> 5</label>
+    <label><input type="radio" name="value" value="6"> 6</label>
+    <label><input type="radio" name="value" value="7"> 7</label>
+    <label><input type="radio" name="value" value="8"> 8</label>
+    <label><input type="radio" name="value" value="9"> 9</label>
+  </div>
+
+  <button onclick="addElement()">Add Last (push)</button>
+  <button onclick="addFirst()">Add First (unshift)</button>
+  <button onclick="removeLast()">Remove Last (pop)</button>
+  <button onclick="removeFirst()">Remove First (shift)</button>
+
+  <br><br>
+
+  <div>
+    <strong>Remove using splice(index, deleteCount):</strong><br>
+    (<input id="removeIndex" type="number" style="width:60px;" placeholder="0"> ,
+     <input id="deleteCount" type="number" style="width:60px;" placeholder="1">)
+    <button onclick="removeAtIndex()">Remove</button>
+  </div>
+
+  <h2>Array Elements:</h2>
+  <div id="arrayElements"></div>
+
+  <script>
+    let array = [0,1,2,3,4,5,6,7,8,9];
+
+    function getSelectedValue() {
+      const selected = document.querySelector("input[name=value]:checked");
+      return selected ? selected.value : null;
+    }
+
+    function displayArray() {
+      const container = document.getElementById("arrayElements");
+      container.innerHTML = "";
+      array.forEach((value, index) => {
+        const p = document.createElement("p");
+        p.textContent = `Element ${index}: ${value}`;
+        container.appendChild(p);
+      });
+    }
+
+    function addElement() {
+      const value = getSelectedValue();
+      array.push(value);
+      displayArray();
+    }
+
+    function addFirst() {
+      const value = getSelectedValue();
+      array.unshift(value);
+      displayArray();
+    }
+
+    function removeLast() {
+      if (array.length === 0) return alert("Array is empty");
+      array.pop();
+      displayArray();
+    }
+
+    function removeFirst() {
+      if (array.length === 0) return alert("Array is empty");
+      array.shift();
+      displayArray();
+    }
+
+    function removeAtIndex() {
+      const index = parseInt(document.getElementById("removeIndex").value);
+      const count = parseInt(document.getElementById("deleteCount").value);
+
+      if (isNaN(index) || index < 0 || index >= array.length) {
+        return alert("Invalid index");
+      }
+      if (isNaN(count) || count < 1) {
+        return alert("Delete count must be at least 1");
+      }
+
+      array.splice(index, count);
+      displayArray();
+    }
+
+    window.onload = displayArray;
+  </script>
+</body>
+</html>
